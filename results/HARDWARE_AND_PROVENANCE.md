@@ -1,9 +1,8 @@
 > **Provenance**: distilled from internal provenance records (cloud-era session catalog, RTX-5090
 > runtime guide, cost model, Phase-A research findings, Arabic race card, benchmark summary);
 > absolute paths normalized to `<internal path>`; internal project and corpus identifiers
-> genericized; raw run artifacts are not shipped with this repository. Sources of record:
-> GRACE_SESSION_CATALOG.md, RTX_5090_VLM_GUIDE.md, COST_MODEL_20260612.md,
-> GPU_RESEARCH_PHASE_A_FINDINGS_20260528.md, ARABIC_OCR_RACE_CARD.md.
+> genericized; raw run artifacts are not shipped with this repository. Sources of record: the internal session catalog, RTX-5090 runtime guide, cost model,
+> Phase-A research findings, and Arabic race card (2026-01…2026-06).
 
 # Hardware and Provenance — how the champions were chosen, and on what iron
 
@@ -39,7 +38,7 @@ any local GPU existed:
 | 4 | H100-80GB | "Thunderdome" race, 16 models | ~$120 | olmOCR-7B confirmed (96% win rate; 12 complete / 4 partial / 4 failed of 16) |
 | 5 | H100-80GB | Mega-benchmark, 44 models | ~$80 | Qwen family 100% success across tests; DeepSeek-VL2 failed to run |
 | 6 | H100-80GB | Overnight chunk run for the cloud agent-reading pipeline (a separate system — see the boundary note in HL2_PROTOCOL §0), 429 chunks | ~$31 | (capacity run, not a race) |
-| 7 | A100-80GB | Swedish historical registry corpus (1926 Stockholm tax register; 100 images, 28 ground-truth) | — | Qwen2.5-VL-32B 96.8% vs olmOCR-7B 87.4% |
+| 7 | A100-80GB | Swedish historical registry corpus (a 1920s Stockholm tax register; 100 images, 28 ground-truth) | — | Qwen2.5-VL-32B 96.8% vs olmOCR-7B 87.4% |
 
 **Why this era matters to the method**: the first champion selections (olmOCR lineage,
 Qwen-VL lineage) were made under rental constraints — small n, expensive hours — which is exactly

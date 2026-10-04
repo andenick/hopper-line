@@ -87,7 +87,7 @@ honest gap, not papered over.
   (1771–1915; real-scan page images + ALTO XML, proofread in Swedish — GT matches the scans by
   construction); Riksarkivet swedish_fraktur: 24.5k line-image+text pairs, 1818–1870, Apache-2.0.
   Lesson: an earlier in-house Swedish set paired scans with GT from a different edition (0/28 pages
-  matched) — edition matching is now a construction requirement; for the specific 1936 tax directory no
+  matched) — edition matching is now a construction requirement; for the specific interwar tax directory no
   matching-edition gold exists (open gap: needs GT transcribed from the same scanned edition).
 - GT4HistOCR: 313,173 line pairs, 15th–19th c, CC-BY-4.0 (the master catalog separately lists its DTA19
   component at 243,942 aligned line-pairs — different scopes, both recorded).

@@ -69,7 +69,7 @@ runs the best pipeline the battery found. Every field is overridable by a JSON
 |-------|----------|-----------|------------|
 | **Pipeline mode** | **C** — cheap-default + gate-escalate | B5 mode race (`B5_MODE_RACE.md`): C == A on clean pages (gate passed → no escalation) **plus** a recovery path; B fragments/degrades a strong whole-page OCR. | ref-free, directional |
 | **Extractor (default)** | **dots.ocr** | B4 (`B4_EXTRACTOR_CHAMPIONS.md`): reliable, prompt-invariant, best EN tables (TEDS 1.0), clean on every script incl. Cyrillic. | gold-anchored (EN, thin) |
-| **Escalation (mode C)** | **olmOCR-2-7B** | Dedicated OCR, RELIABLE 6/6, prompt-invariant; clean verbatim Cyrillic on the scanned RU 1882 test pages. **Replaced Qwen3.6-VL-REAP (2026-05-23)**: Qwen is a general VLM that leaks chain-of-thought and, even with `enable_thinking:false`, produced an English *summary* instead of OCR on a scanned RU page — unsafe as a frozen recovery model. | reliability-based |
+| **Escalation (mode C)** | **olmOCR-2-7B** | Dedicated OCR, RELIABLE 6/6, prompt-invariant; clean verbatim Cyrillic on the scanned 1882 Russian-register test pages. **Replaced Qwen3.6-VL-REAP (2026-05-23)**: Qwen is a general VLM that leaks chain-of-thought and, even with `enable_thinking:false`, produced an English *summary* instead of OCR on a scanned RU page — unsafe as a frozen recovery model. | reliability-based |
 | **Figure describer** | **gemma-4-26B-A4B** | P-figure: thinking-off, rich structured descriptions, no loop (Qwen-REAP looped 23 min on describe). | validated functionally |
 | **Born-digital** | PyMuPDF text layer (GPU bypass) | mode-invariant, exact. | solid |
 | **Layout** | DocLayout-YOLO | default backend. PP-DocLayout now WORKS (B2, isolated-venv subprocess bridge) and emits a richer region set incl. a dedicated `formula` class, but did NOT make Mode B beat mode C on the scanned-RU corpus — see caveat #4. Invoke the alternative with `--layout-backend ppdoclayout` (or `process_folder(..., layout_backend="ppdoclayout")`). | provisional |
@@ -93,11 +93,11 @@ Verified 2026-05-23: bare run on the 2-doc corpus → pipeline C, dots.ocr resid
    now EXISTS** — 100 printed pre-1917 Russian pages (`nevmenandr/russian-old-orthography-ocr`, MIT,
    human-verified) — and the Cyrillic champion (dots.ocr) is now **gold-backed, not
    reliability-based** (CER 0.051; 2026-05-31 changelog). **Still thin:** modern + scanned-historical
-   Cyrillic, **Swedish print** (only Kalendern records, needs a record-scorer), and **handwritten**
+   Cyrillic, **Swedish print** (only Swedish-registry records, needs a record-scorer), and **handwritten**
    (none — `Teklia/IAM-line` is the staging candidate). RU dense-numeric / handwritten gold must
    still not be fabricated.
 2. **Mode C's escalation branch is VERIFIED (2026-05-23).** A forced-escalation test
-   (escalation gate forced to fail on the sparse RU 1882 title pages) exercised the escalate
+   (escalation gate forced to fail on the sparse 1882 register title pages) exercised the escalate
    path. olmOCR-2-7B produced clean verbatim Cyrillic and replaced the cheap output only when
    genuinely better (page 0: 178ch recovered vs 122ch dots.ocr; page 1: kept dots.ocr — escalation
    not better, no regression). The earlier Qwen run leaked a 3503-char English summary; the
@@ -124,7 +124,7 @@ Verified 2026-05-23: bare run on the 2-doc corpus → pipeline C, dots.ocr resid
    dedicated **`formula`** class (mapped → Hopper `equation`), `table`, `chart`, `image`,
    `paragraph_title`, etc. — the equation-routing path to Chandra-OCR-2 is now structurally
    live (verified `formula→equation→CHAMPION_MODELS["equation"]`).
-   **Re-race verdict (scanned RU `sample_1882`, 4 pp; ref-free):**
+   **Re-race verdict (the scanned 1882 Russian register, 4 pp; ref-free):**
    - mode C + YOLO (champion): **7 coherent blocks** (3 large text 122/166/1316 ch reading
      as continuous prose, 1 table, 3 fig), 0 pending/error.
    - B-yolo: **30 blocks**, over-segmented — 4 EMPTY text blocks + one 8203-ch region
@@ -309,7 +309,7 @@ positive (table-fusion for table-dense pages, needs dense gold + router NMS).
   `complex_table_model=Nemotron-Parse` — all setdefault/overridable) so ONLY multi-region OR ≥50%-page
   tables go native, limiting the GGUF↔native cross-runtime swap cost. **Validated:** routing cases (large
   table→native, small→GLM, Cyrillic→dots, equation→Chandra, rollback→GLM all PASS) + a NO-`--config`
-  full-pipeline smoke (DOC0037: content_list model==Nemotron-Parse, real spanning table, VRAM clean).
+  full-pipeline smoke (a real spanning-table document: content_list model==Nemotron-Parse, VRAM clean).
   Infra this enables/required (all 2026-06-04): a **dual-runtime engine tier** (`engine/native_server.py` +
   a separate native worker venv, mirrors ModelServer), the **R1 Cyrillic default-route guard**, the **R2
   server.py PID-scoped `_kill()` + per-instance port + `_reap_proc` leak backstop** (coexistence + no-leak
@@ -428,4 +428,4 @@ positive (table-fusion for table-dense pages, needs dense gold + router NMS).
   Mode-C replacement guard: strips leaked `<think>` reasoning, rejects meta-commentary /
   refusals, and replaces the cheap output only when the escalation is genuinely better (gate
   pass / loop broken / more real text recovered) rather than merely longer. Escalation branch
-  verified on the scanned RU 1882 doc.
+  verified on the scanned 1882 register doc.

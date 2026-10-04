@@ -8,7 +8,7 @@
 
 The engine's compose tier does more than extraction: it also powers a **filename normalizer**
 that converts bulk-library PDFs with unusable names (`652.pdf`,
-`nd__anon__INVE-POST-0024__768d62b10f.pdf`) into human-readable
+`db__anon__PROJ-0001__0a1b2c3d4e.pdf`) into human-readable
 **`[YYYY] Author - Title.<ext>`** form. It is an application built **on** the same local engine
 (it consumes title-page VLM reads and text probes — it does not re-extract documents), and it is
 the one place where the engine's output is judged by a *consensus of three differently-biased

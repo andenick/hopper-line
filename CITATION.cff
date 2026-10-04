@@ -5,6 +5,6 @@ type: software
 authors:
   - family-names: "Anderson"
     given-names: "Nick"
-version: "2.0"
-date-released: "2026-08-29"
+version: "2.1"
+date-released: "2026-10-04"
 license: MIT

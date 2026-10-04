@@ -4,9 +4,9 @@
 
 **Date:** 2026-06-13 · **Maintainer:** the Hopper Line team · **Scope:** the local-GPU reader model-EVALUATION
 program for **English + general content types** (text, tables, equations, figures, charts, reading
-order). This is the close-out capston<internal path>every in-scope content type has a champion + gold + verdict,
+order). This is the close-out capstone: every in-scope content type has a champion + gold + verdict,
 the two `FINAL_BAKEOFF_SCORECARD` residuals are resolved, and the two candidate upgrades are
-adjudicated. **Evaluation only — no real-document processing.** Companion evidence ledge<internal path>`EVAL_CLOSEOUT_FINDINGS.md`. Predecesso<internal path>`FINAL_BAKEOFF_SCORECARD.md` (the frozen production config).
+adjudicated. **Evaluation only — no real-document processing.** Companion evidence ledger: `EVAL_CLOSEOUT_FINDINGS.md`. Predecessor: `FINAL_BAKEOFF_SCORECARD.md` (the frozen production config).
 
 > **SHIP-NOTHING discipline:** this close-out flips **no** production default. Every adopt decision is
 > recorded here and handed to the user as an opt-in switch (see §4). Champions are recorded, not enacted.
@@ -71,9 +71,9 @@ All production-frozen rows were re-validated at full corpus scale in `FINAL_BAKE
 - **B5 — Handwritten equations (Uni-MuMER) → ADOPT as a gated route.** On `eq_handwritten_hme100k`
   Uni-MuMER CDM **0.752** (median 0.904) vs Chandra **0.520** → **+45%, decisive**. Chandra still wins
   PRINTED (im2latex 0.667), so the equation route now **splits** by handwritten-ness. Wired into
-  `Hopper/hopperline/dispatch.py` as `equation_handwritten` → Uni-MuMER (native), **default-OFF /
+  `hopperline/dispatch.py` as `equation_handwritten` → Uni-MuMER (native), **default-OFF /
   fail-safe to printed Chandra**; full dispatch smoke test green. Enable switch handed to user.
-- **B6 — Reading order (XY-Cut++) → ADOPT via opt-in flag.** Reproduced exactl<internal path>**+0.2073 mean
+- **B6 — Reading order (XY-Cut++) → ADOPT via opt-in flag.** Reproduced exactly: **+0.2073 mean
   order-BLEU (+89%), −0.0592 ARD, 34 win / 3 lose / 43 tie**. The lone regression `readorder_0041`
   (1-of-80, mid-page column switch) is accepted as a documented known-limitation (XY-Cut++ still wins the
   `1andmore_column` stratum and never under-performs the incumbent on ties). Adopt via the existing
@@ -83,14 +83,14 @@ All production-frozen rows were re-validated at full corpus scale in `FINAL_BAKE
 
 | Switch | Where | Decision (2026-06-13, user-authorized best settings) | Notes |
 |---|---|---|---|
-| `reading_order` `xy_cut` → `xycut_pp` | `Hopper/hopperline/assess/readingorder.py` `DEFAULT_READING_ORDER` | **✅ ENACTED — default flipped to XY-Cut++** | +89% order-BLEU; classic one knob away (`mode="xy_cut"` / env `HOPPER_READING_ORDER=xy_cut`); `readorder_0041` accepted as known limitation. Smoke + 10 xycut tests green. |
-| `equations_are_handwritten` = True | `dispatch.py` cfg (or `doc_hint="handwritten_math"`) | **Kept DEFAULT-OFF — enable per-corpus** | Best settin<internal path>Uni-MuMER LOSES on printed (0.326 vs Chandra 0.493), so a global flip would hurt printed-math docs. Turn ON only for handwritten-math corpora. Route validated end-to-end by composition (B). |
+| `reading_order` `xy_cut` → `xycut_pp` | `hopperline/assess/readingorder.py` `DEFAULT_READING_ORDER` | **✅ ENACTED — default flipped to XY-Cut++** | +89% order-BLEU; classic one knob away (`mode="xy_cut"` / env `HOPPER_READING_ORDER=xy_cut`); `readorder_0041` accepted as known limitation. Smoke + 10 xycut tests green. |
+| `equations_are_handwritten` = True | `dispatch.py` cfg (or `doc_hint="handwritten_math"`) | **Kept DEFAULT-OFF — enable per-corpus** | Best setting: Uni-MuMER LOSES on printed (0.326 vs Chandra 0.493), so a global flip would hurt printed-math docs. Turn ON only for handwritten-math corpora. Route validated end-to-end by composition (B). |
 | `chart_model` REAP → Granite-Vision | `cli.py`/`dispatch.py` chart route | **HELD — REAP stays** | REAP 0.358 holds vs 5 fairly-measured challengers (C): Granite-chart2csv 0.328 (recovered, functional close-2nd), Granite-Vision tie-on-real, DePlot 0.094, Chart-R1 0.033. None beats REAP. No change. |
 
 ## 5. Explicitly DE-SCOPED (not evaluated in this close-out)
 
 - **Modern Cyrillic (page-level)** — de-scoped 2026-06-11; only a directional olmOCR 0.184 on word-crops.
-  (Pre-reform Cyrillic IS froze<internal path>dots.ocr CER 0.051, 92% archaic-faithful.)
+  (Pre-reform Cyrillic IS frozen — dots.ocr CER 0.051, 92% archaic-faithful.)
 - **Arabic** — OPEN GA<internal path>no viable local reader (all models CER ≫ 1, hallucinate). Needs a dedicated
   Arabic VLM if ever in scope.
 - **Swedish Fraktur** — axis measured (dots.ocr CER 0.239) but outside this English+general scope.

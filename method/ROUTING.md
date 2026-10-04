@@ -3,8 +3,8 @@
 # THE DEFINITIVE ROUTING TABLE — English Extraction Engine (2026-06-12)
 
 **This is the deliverable the program existed to produce** (ENGLISH_ENGINE_MASTER_PLAN §5.7): content × era →
-model → config → verifier → escalation, every cell evidence-cited. Statu<internal path>**measured + bake-off-confirmed;
-production adoption pends the P7.1 SHIP review** (`SHIP_REVIEW_20260612.md`). Bake-off evidenc<internal path>`race_harness/results_bakeoff/` (V1 ≥ V0 on every fairly-measured axis, 60-page held-out set, 40/60 UNSEEN).
+model → config → verifier → escalation, every cell evidence-cited. Status: **measured + bake-off-confirmed;
+production adoption pends the P7.1 SHIP review** (`SHIP_REVIEW_20260612.md`). Bake-off evidence: `<internal path>` (run index) (V1 ≥ V0 on every fairly-measured axis, 60-page held-out set, 40/60 UNSEEN).
 
 | Content × era | Route to | Config | Verify (CPU) | Escalate | Evidence |
 |---|---|---|---|---|---|
@@ -26,7 +26,7 @@ production adoption pends the P7.1 SHIP review** (`SHIP_REVIEW_20260612.md`). Ba
 > **2026-06-13 close-out confirmations** (`EVALUATION_SUITE_COMPLETE.md`): the **Equations — handwritten**
 > route is now wired in code — `dispatch.py` `equation_handwritten` → Uni-MuMER (native), **default-OFF /
 > fail-safe to printed Chandra**, gated on cfg `equations_are_handwritten` / `doc_hint="handwritten_math"`
-> (deciding rac<internal path>Uni-MuMER CDM 0.752 vs Chandra 0.520, +45% on `eq_handwritten_hme100k`). The **chart→data**
+> (deciding race: Uni-MuMER CDM 0.752 vs Chandra 0.520, +45% on `eq_handwritten_hme100k`). The **chart→data**
 > scanned-transfer gate resolved **HOLD REAP** (REAP `charts_scanned` 0.394 vs Granite 0.447 on scanned-synthetic,
 > but TIE on real UB-PMC; REAP lighter gguf incumbent). **Reading order** XY-Cut++ adopt via opt-in flag confirmed
 > (+89% reproduced; `readorder_0041` accepted). All three are user-gated switches — no default flipped.
@@ -35,7 +35,7 @@ production adoption pends the P7.1 SHIP review** (`SHIP_REVIEW_20260612.md`). Ba
 **`-np 4 -c 65536` + `-fa` + KV q8_0 + greedy/seed + restart-every-100-pages + diff-gate canary** →
 25.3 pages/min fresh / ~20 sustained (~30k pages/day) at 8.2 GB VRAM. Slots verified corruption-free
 (greedy diff-gate 0 violations @ np1/2/4). Server aging ~52%/100 reqs ⇒ the restart rule. Multi-instance
-and vLLM rung<internal path>NOT needed (slots won). Evidenc<internal path>`THROUGHPUT_AND_TRIAGE_RESULTS_20260612.md`.
+and vLLM rungs: NOT needed (slots won). Evidence: `THROUGHPUT_AND_TRIAGE_RESULTS_20260612.md`.
 
 ## Cost (the thesis, quantified)
 Local **$0.21–0.94/1k pages** (full pipeline, marginal) vs cloud agent extraction **~$13/1k** (est., cross-checked
@@ -48,8 +48,8 @@ relief. `COST_MODEL_20260612.md`.
 | historical_text (20 UNSEEN) | 0.0097 CER | 0.0097 | = | champion generalizes; both variants route dots |
 | text (20 UNSEEN e2e slices) | 0.3316 | 0.3316 | = | identical (same route); absolute number is a GT-format mismatch in the new e2e gold — normalization task queued, not a model verdict |
 | table (5, confirmation) | 0.6031 | **0.6249** | 0.6249 + queue | caps help; cross-foot clean on clean tables |
-| figure (15 semi-held-out) | 0.8491 bertf1 | (schema JSON — bertf1 inapplicable) | = | judge metri<internal path>0.893 completeness on decision slice; bertf1 retired |
-**Verdic<internal path>adopt V1 routing + V2's CPU verification layer** — no held-out regression anywhere, two gains.
+| figure (15 semi-held-out) | 0.8491 bertf1 | (schema JSON — bertf1 inapplicable) | = | judge metric: 0.893 completeness on decision slice; bertf1 retired |
+**Verdict: adopt V1 routing + V2's CPU verification layer** — no held-out regression anywhere, two gains.
 
 ## Residual (open, none blocking SHIP)
 e2e-gold CER normalization (cc_ocr/ocrbench references) · A²R² value-run · post-correction harm boundary ·

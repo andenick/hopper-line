@@ -30,7 +30,7 @@ sees the regions that need it:
 | Born-digital text | text-layer bypass (no OCR at all) | — |
 | Clean/historical EN text | **dots.ocr** | CER **0.0093** (historical news, n=600) |
 | Degraded EN text | **dots.mocr** (escalation) | CER 0.0118 (full coverage) |
-| Tables — scientific/financial/dense archival | **GLM-OCR** | TEDS **0.65–0.76** (n=400–600/stratum) |
+| Tables — scientific/financial/dense archival | **GLM-OCR** | TEDS **0.60–0.76** (n=30–600/stratum) |
 | Printed equations | **Chandra-OCR-2** | CDM **0.667** (im2latex, n=600) |
 | Handwritten equations | **Uni-MuMER** (opt-in) | CDM 0.752 (n=100) |
 | Figure descriptions | **Qwen3-VL-8B** (schema prompt) | schema-valid 0.89+ (n=200) |
