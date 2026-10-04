@@ -4,7 +4,8 @@
 
 > **What this repository is**: the **method specification plus the complete empirical quality record**
 > of the Hopper Line v2 engine ("HL2") — routing tables, champion scorecards, evaluation close-outs —
-> distilled from a production research program (2026-05 → 2026-06). The engine itself runs on local
+> distilled from a production research program that ran 2026-01 → 2026-09 (cloud-era benchmarking
+> through the 2026-H2 challenger campaign and post-freeze production hardening). The engine itself runs on local
 > GPU infrastructure with several open-weight models; this repo ships the *method* and the
 > *evidence*, plus pointers for rebuilding, rather than a turnkey installer (see
 > [method/HL2_PROTOCOL.md](method/HL2_PROTOCOL.md) §0).
@@ -29,12 +30,12 @@ sees the regions that need it:
 | Born-digital text | text-layer bypass (no OCR at all) | — |
 | Clean/historical EN text | **dots.ocr** | CER **0.0093** (historical news, n=600) |
 | Degraded EN text | **dots.mocr** (escalation) | CER 0.0118 (full coverage) |
-| Tables — scientific/financial/dense archival | **GLM-OCR** | TEDS **0.65–0.76** (n=400–600/stratum) |
+| Tables — scientific/financial/dense archival | **GLM-OCR** | TEDS **0.60–0.76** (n=30–600/stratum; scanned-archival ceiling ≈0.15, n=92) |
 | Printed equations | **Chandra-OCR-2** | CDM **0.667** (im2latex, n=600) |
 | Handwritten equations | **Uni-MuMER** (opt-in) | CDM 0.752 (n=100) |
 | Figure descriptions | **Qwen3-VL-8B** (schema prompt) | schema-valid 0.89+ (n=200) |
 | Charts → data | **Qwen3.6-VL-REAP** | RMS-F1 0.33–0.72 (n=110–200/stratum) |
-| Layout / reading order | DocLayout-YOLO + XY-Cut(++) | coverage 0.937; order-BLEU +89% (opt-in) |
+| Layout / reading order | DocLayout-YOLO + XY-Cut++ | coverage 0.937; order-BLEU +89% (default since 2026-06-13; classic one knob away) |
 
 Full table with configs, verifiers, escalation paths, and per-cell evidence citations:
 **[method/ROUTING.md](method/ROUTING.md)**.
@@ -44,6 +45,26 @@ Full table with configs, verifiers, escalation paths, and per-cell evidence cita
 - **[results/FINAL_BAKEOFF_SCORECARD.md](results/FINAL_BAKEOFF_SCORECARD.md)** — the frozen
   production config validated on the full gold corpus: **17 strata, ~3,400 rows, zero regressions**;
   champions confirmed at up to 5× their original sample size.
+- **[results/ESCALATION_BAKEOFF_2026-08-30.md](results/ESCALATION_BAKEOFF_2026-08-30.md)** — the
+  post-freeze re-validation of the rescue lane: olmOCR-2-7B holds **48/48** terminal-empty pages
+  against PaddleOCR-VL-1.6 (46/48) and Uni-MuMER-3B (19/48), with the N3 attribution-seam closure
+  that makes every scored block provably run on its intended model.
+- **[results/CHALLENGER_CAMPAIGN_2026H2.md](results/CHALLENGER_CAMPAIGN_2026H2.md)** + the paired
+  [adjudication companion](results/challenger-campaign/ADJUDICATION_METHOD_AND_RESULTS.md) — the
+  2026-H2 challenger campaign (closed 2026-08-04): **every challenger rejected on paired gold**;
+  the champions' record includes the documented attempt to unseat them, rejected routing
+  proposals, and kept (not harmonized) number disagreements.
+- **[results/GOLD_AND_HARNESS_METHODOLOGY.md](results/GOLD_AND_HARNESS_METHODOLOGY.md)** — how the
+  evidence was built: gold construction (the never-model-generated rule, discovery sweeps, the
+  bespoke census-tables v1→v2→v3 arc) and scoring/judging/audit, with every stratum's n and license.
+- **[harness/METHODOLOGY.md](harness/METHODOLOGY.md)** — how a race is actually run:
+  single-launch GPU discipline, injectable clients, dry-runs vs real verdicts, nine transferable rules.
+- **[results/RENAMER_PANEL.md](results/RENAMER_PANEL.md)** — the filename-renamer V2 consensus
+  panel (93% acceptable on a 30-PDF calibration; 86% strong consensus on 508 books) and the
+  CPU-only naming gates in front of it (36/36 tests, both backend tiers).
+- **[results/HARDWARE_AND_PROVENANCE.md](results/HARDWARE_AND_PROVENANCE.md)** — the era history:
+  cloud benchmarking sessions (2026-01), the RTX-5090 sm_120 compatibility traps, the local-vs-cloud
+  cost model (MEASURED/ESTIMATED labeled), and the Cyrillic finding that reshaped routing.
 - **[results/EVALUATION_SUITE_COMPLETE.md](results/EVALUATION_SUITE_COMPLETE.md)** — per-content-type
   close-out: every champion, its gold, its metric, its verdict — plus two honest corrections
   (a markdown-normalization hypothesis refuted; a cross-corpus outlier triaged to crop-boundary
@@ -75,8 +96,9 @@ extraction at scale.
 ## Repository layout
 
 ```
-method/    HL2_PROTOCOL.md (the method), ROUTING.md (the definitive routing table)
-results/   scorecards, close-outs, champion lineages, METRICS.md
+method/     HL2_PROTOCOL.md (the method), ROUTING.md (the definitive routing table + post-freeze changelog)
+results/    scorecards, close-outs, champion lineages, challenger campaign, methodology + provenance, METRICS.md
+harness/    METHODOLOGY.md (how a race is run)
 ```
 
-License: MIT (see LICENSE). Citation: see CITATION.cff.
+License: MIT (see LICENSE). Citation: see CITATION.cff. Changes: see CHANGELOG.md.

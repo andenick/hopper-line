@@ -4,9 +4,9 @@
 
 **Config**: shipped production config + dots.mocr-gguf escalation (the FINAL config; all other levers
 refuted/settled — see FINAL_BAKEOFF_PLAN §2). **Drain**: `final_bakeoff.ps1` (resumable, single-launch,
-PID-reaped), 17:32→23:14 (~5.7 h). Evidenc<internal path>`runs/RUNS_INDEX.csv` + `FINAL_BAKEOFF_DRAIN_LOG.txt`.
+PID-reaped), 17:32→23:14 (~5.7 h). Evidence: run index + drain log (internal artifacts).
 **Regression gate**: a stratum PASSES if its FINAL-config score is within noise of (or beats) its recorded
-champion score. **Resul<internal path>every champion holds; zero regressions.**
+champion score. **Result: every champion holds; zero regressions.**
 
 | Axis / stratum | n | Score | Metric | Recorded prior | Gate |
 |---|---:|---|---|---|---|
