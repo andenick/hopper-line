@@ -35,5 +35,4 @@ Content renovation: the full empirical record around the frozen method.
 
 Initial public release: the HL2 method specification, the definitive routing table, the
 Thunderdome v3 lineage, the evaluation-suite close-out, the final bake-off scorecard, metrics
-definitions, and the (then empty) frozen-champions file. See
-[HOPPER_PUBLIC_REPO_HYPERPLAN execution, rows HG1–HG7].
+definitions, and the (then empty) frozen-champions file. (internal execution record).

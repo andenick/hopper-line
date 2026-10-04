@@ -90,7 +90,7 @@ Open-weight models named in ROUTING.md (dots.ocr / dots.mocr, GLM-OCR, Chandra-O
 Qwen3.6-VL-REAP, Uni-MuMER, olmOCR-2-7B, DocLayout-YOLO, Nemotron-Parse), an llama.cpp-compatible
 server per model, and the verification utilities implied by §4 (cross-foot checker, schema
 validator, confidence gating). The gold sets are named per stratum in the results docs; assembling
-equivalents from the named public sources is straightforward (see METRICS.md for the lists).
+equivalents from the named public sources is straightforward (see [GOLD_AND_HARNESS_METHODOLOGY.md](../results/GOLD_AND_HARNESS_METHODOLOGY.md) for the per-stratum lists and licenses; [METRICS.md](../results/METRICS.md) for metric definitions).
 
 ---
 

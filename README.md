@@ -30,12 +30,12 @@ sees the regions that need it:
 | Born-digital text | text-layer bypass (no OCR at all) | — |
 | Clean/historical EN text | **dots.ocr** | CER **0.0093** (historical news, n=600) |
 | Degraded EN text | **dots.mocr** (escalation) | CER 0.0118 (full coverage) |
-| Tables — scientific/financial/dense archival | **GLM-OCR** | TEDS **0.60–0.76** (n=30–600/stratum) |
+| Tables — scientific/financial/dense archival | **GLM-OCR** | TEDS **0.60–0.76** (n=30–600/stratum; scanned-archival ceiling ≈0.15, n=92) |
 | Printed equations | **Chandra-OCR-2** | CDM **0.667** (im2latex, n=600) |
 | Handwritten equations | **Uni-MuMER** (opt-in) | CDM 0.752 (n=100) |
 | Figure descriptions | **Qwen3-VL-8B** (schema prompt) | schema-valid 0.89+ (n=200) |
 | Charts → data | **Qwen3.6-VL-REAP** | RMS-F1 0.33–0.72 (n=110–200/stratum) |
-| Layout / reading order | DocLayout-YOLO + XY-Cut(++) | coverage 0.937; order-BLEU +89% (opt-in) |
+| Layout / reading order | DocLayout-YOLO + XY-Cut++ | coverage 0.937; order-BLEU +89% (default since 2026-06-13; classic one knob away) |
 
 Full table with configs, verifiers, escalation paths, and per-cell evidence citations:
 **[method/ROUTING.md](method/ROUTING.md)**.
