@@ -28,7 +28,8 @@ everything needed to understand and rebuild the method is here and in
    VLMs for REASONING (charts). R9 is the spine of the engine.
 4. **Cheap-default + confidence-gated escalation.** The cheap model reads first; only flagged
    regions escalate to the expensive one (e.g. dots.ocr → dots.mocr on abstention; empty-output
-   gates → olmOCR-2-7B).
+   gates → olmOCR-2-7B — re-validated on a 48-page terminal-empty rescue bench, 2026-08-30:
+   [results/ESCALATION_BAKEOFF_2026-08-30.md](../results/ESCALATION_BAKEOFF_2026-08-30.md)).
 5. **Everything is flagged and provenanced.** Estimated data (chart series) is never primary;
    low-confidence regions go to a review queue; every artifact carries its model + method + score.
 

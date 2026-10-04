@@ -8,7 +8,7 @@ production adoption pends the P7.1 SHIP review** (`SHIP_REVIEW_20260612.md`). Ba
 
 | Content × era | Route to | Config | Verify (CPU) | Escalate | Evidence |
 |---|---|---|---|---|---|
-| **Clean / born-digital EN text** | text-layer (PyMuPDF); scanned → **dots.ocr** | Q8, `-fa`, KV q8, img-min-tokens 1024, greedy | CE-gate inert solo (correct) | olmOCR-2-7B on content-failure gate | dots 0.0995 CER (n=459) |
+| **Clean / born-digital EN text** | text-layer (PyMuPDF); scanned → **dots.ocr** | Q8, `-fa`, KV q8, img-min-tokens 1024, greedy | CE-gate inert solo (correct) | olmOCR-2-7B on content-failure gate | dots 0.0995 CER (n=459); rescue lane re-validated 2026-08-30: **48/48 terminal-empty pages** ([ESCALATION_BAKEOFF_2026-08-30.md](../results/ESCALATION_BAKEOFF_2026-08-30.md)) |
 | **Historical / degraded EN text** ★ | **dots.ocr** | same | — | **dots.mocr** (native) on abstention/empty | 0.0087 m120 / **0.0097 held-out UNSEEN**; dots.mocr 0.0118 full-coverage |
 | **Handwritten EN** | olmOCR-2-7B | Q8, greedy | — | — | 0.055 IAM (print models generalize) |
 | **Tables — regular/scientific** | GLM-OCR | **F16 pref**, whole-page | C1 cross-foot → review queue | Nemotron-Parse on spanning-detector fire (default-OFF, gated) | GLM 0.8345 omnidoc / 0.7153 fintab |
@@ -57,3 +57,34 @@ logprob char-fusion (low expected value per C3) · OTSL on dense REGULAR tables 
 overlap rung on real PDFs · T7 mini-run re-run · llama.cpp upgrade (DeepSeek-OCR-2) · NCSE cross-source race.
 
 *Every number traces to runs/RUNS_INDEX.csv or results_bakeoff/. Production unchanged until SHIP review.*
+
+## Post-freeze engine changes (2026-08-30 → 2026-09-10)
+
+After the 2026-06 freeze, the engine was hardened in production service. **No `config.py` default
+changed, no champion was swapped, and this routing table is untouched** — every change is additive
+and flag-guarded with a one-line rollback. Recorded here because they are part of the method's
+honest record (including the rejected experiments).
+
+- **2026-08-30 — N3 seam closure**: the flag-swallowing defect class (routing flags silently
+  ignored / blocks mis-attributed to the wrong model) closed in 4 measured layers, ending at
+  **100% per-block model attribution** end-to-end on two independent arms (495/495, 975/975
+  blocks). Companion: the [escalation bake-off](../results/ESCALATION_BAKEOFF_2026-08-30.md)
+  (olmOCR-2-7B holds the rescue lane at 48/48; PaddleOCR-VL-1.6 contender 46/48; Uni-MuMER
+  rejected 19/48).
+- **2026-09-04 — hardening pass**: native-runtime warm-up failure no longer skips a document
+  (documented fallback → GLM-OCR + review-queue row); `REVIEW_EMPTY` status at assembly when a
+  non-empty page yields zero content; chart→points pass actually fires on figv2 chart types
+  (DocLayout-YOLO never emits class `chart` — previously 0 chart_data over 6,628 figures);
+  validator recognises the floor's `artifacts/` doc roots (0/0 → 3039/3047 docs clean).
+- **2026-09-07/10 — table-layer experiments, honestly rejected**: a CPU re-grid of text-only
+  table blocks (**REJECT**: issue rate fell only 37.6%→31.8% with ok→issue regressions on the
+  reader bar) and a word-box grid layer (**REJECT** on the plan's bar: 97.0%→87.4% issue rate vs
+  a −15-point target, 5 prior-ok regressions vs a ≤1 bar). Adopted from the same work: 1-based
+  page markers and cover-sheet stub skipping (flag-guarded, default OFF). Root cause found and
+  fixed for empty native-tier tables: a 2048 `max_new_tokens` budget truncated dense TABLE
+  objects before they closed — 6144 returns the full 24×11 statement table in ~38 s/page
+  (~64×16 grids are not recovered at any budget; recorded as a known limit).
+- **Standing finding for wide scanned statements**: on dense multi-column 19th-century financial
+  statements, neither the text-layer fast path (one-cell-per-line dumps) nor the vision route
+  emits a fit-for-numeric-reuse gridded table — the residual lives in digit corruption and blank
+  cells; both rejected experiments and their evidence are preserved above rather than hidden.

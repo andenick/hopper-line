@@ -44,6 +44,10 @@ Full table with configs, verifiers, escalation paths, and per-cell evidence cita
 - **[results/FINAL_BAKEOFF_SCORECARD.md](results/FINAL_BAKEOFF_SCORECARD.md)** — the frozen
   production config validated on the full gold corpus: **17 strata, ~3,400 rows, zero regressions**;
   champions confirmed at up to 5× their original sample size.
+- **[results/ESCALATION_BAKEOFF_2026-08-30.md](results/ESCALATION_BAKEOFF_2026-08-30.md)** — the
+  post-freeze re-validation of the rescue lane: olmOCR-2-7B holds **48/48** terminal-empty pages
+  against PaddleOCR-VL-1.6 (46/48) and Uni-MuMER-3B (19/48), with the N3 attribution-seam closure
+  that makes every scored block provably run on its intended model.
 - **[results/EVALUATION_SUITE_COMPLETE.md](results/EVALUATION_SUITE_COMPLETE.md)** — per-content-type
   close-out: every champion, its gold, its metric, its verdict — plus two honest corrections
   (a markdown-normalization hypothesis refuted; a cross-corpus outlier triaged to crop-boundary
