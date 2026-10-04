@@ -150,3 +150,12 @@ ESCALATE_MODEL = "Qwen3.6-VL-REAP"  # ✅ MATCHES gold #1. KEEP.
 The canonical Thunderdome v3 verdict hold<internal path>**default dots.ocr + escalate Qwen3.6-VL-REAP, native llama.cpp**. The frozen matrix refines two routing entrie<internal path>- **equatio<internal path>Chandra-OCR-2 → Qwen3.6-VL-REAP** (evidence-led; the only DB-reproducible equation metric, and already the escalation model).
 - **cyrilli<internal path>Qianfan-OCR → dots.ocr** (ref-free; cleanest producer + matches global default).
 Everything else (table=dots, prose_scan=dots, figure=describer, DEFAULT/ESCALATE/ROUTING in engine/config.py) is consistent with the gold and stays.
+
+---
+
+> **Archival status (2026-10-04).** The raw Thunderdome v3 artifacts — the full report and the
+> 2,214-run results database — are archived in internal storage and are not shipped with this
+> repository. The distillations are the record: this lineage file, the frozen champion matrices
+> in [FROZEN_CHAMPIONS.md](FROZEN_CHAMPIONS.md) and
+> [FINAL_BAKEOFF_SCORECARD.md](FINAL_BAKEOFF_SCORECARD.md), and the per-run aggregates cited
+> there. Aggregate numbers here remain traceable to the archived runs.
