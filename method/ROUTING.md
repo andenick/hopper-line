@@ -88,3 +88,10 @@ honest record (including the rejected experiments).
   statements, neither the text-layer fast path (one-cell-per-line dumps) nor the vision route
   emits a fit-for-numeric-reuse gridded table — the residual lives in digit corruption and blank
   cells; both rejected experiments and their evidence are preserved above rather than hidden.
+
+## Lineage
+
+This table is the public form of the internal `DEFINITIVE_ROUTING_TABLE_20260612.md` — the
+frozen source-of-record. The era history behind every routing decision (cloud benchmarking
+sessions, the local-GPU transition, the Cyrillic finding, cost model, language-axis race cards)
+is recorded in [results/HARDWARE_AND_PROVENANCE.md](../results/HARDWARE_AND_PROVENANCE.md).
