@@ -1,0 +1,19 @@
+{
+  "description": "Part of the Arcanum suite: hopper, kbip.",
+  "name": "hopper-line",
+  "owner": {
+    "name": "Arcanum suite maintainers"
+  },
+  "plugins": [
+    {
+      "description": "Hopper Line v2: offline, local-GPU PDF extraction into body text, tables, equations and figures, with the skills that run, index and integrate it.",
+      "name": "hopper",
+      "source": "./plugins/hopper"
+    },
+    {
+      "description": "KBIP: method-agnostic knowledge-base integration pipeline that catalogs, tags, ledgers and packages extracted PDF knowledge bases, whatever engine read them.",
+      "name": "kbip",
+      "source": "./plugins/kbip"
+    }
+  ]
+}
