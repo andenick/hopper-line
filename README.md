@@ -132,3 +132,17 @@ Sibling repositories:
 - [genericize](https://github.com/andenick/genericize)
 
 <!-- suite:end -->
+
+## Setup
+
+Everything below runs from the folder you cloned.
+
+1. Install: nothing for the method and results documents. To run the engine plugin, install its
+   dependencies with `pip install -r plugins/hopper/engine/requirements.txt`.
+2. Copy `.env.example` to `.env` and set `HOPPER_HOME` (optional; the engine plugin's working folder).
+   Relative values are taken from the repository root.
+3. Check the setup: `python scripts/check_setup.py` prints `OK <name>` or `MISSING <name>: <how to fix>`
+   for each variable and exits 1 if a required one is missing.
+
+Paths are resolved in one module, `paths.py`: command-line option, environment variable, `.env`,
+`portable_paths.toml`, then a default inside the repository.

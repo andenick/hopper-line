@@ -4,7 +4,7 @@
 
 **This is the deliverable the program existed to produce** (ENGLISH_ENGINE_MASTER_PLAN §5.7): content × era →
 model → config → verifier → escalation, every cell evidence-cited. Status: **measured + bake-off-confirmed;
-production adoption pends the P7.1 SHIP review** (`SHIP_REVIEW_20260612.md`). Bake-off evidence: `<internal path>` (run index) (V1 ≥ V0 on every fairly-measured axis, 60-page held-out set, 40/60 UNSEEN).
+production adoption pends the P7.1 SHIP review**. Bake-off evidence: `<internal path>` (run index) (V1 ≥ V0 on every fairly-measured axis, 60-page held-out set, 40/60 UNSEEN).
 
 | Content × era | Route to | Config | Verify (CPU) | Escalate | Evidence |
 |---|---|---|---|---|---|

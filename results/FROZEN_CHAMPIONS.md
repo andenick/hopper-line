@@ -213,7 +213,7 @@ positive (table-fusion for table-dense pages, needs dense gold + router NMS).
 ## Changelog
 
 - **2026-06-12 (SHIPPED — English-Engine P7.2: six USER-APPROVED ship decisions integrated into production)** —
-  Per `SHIP_REVIEW_20260612.md` (P7.1 user gate) + the English-Engine master
+  Per the P7.1 ship review (user gate) + the English-Engine master
   plan P7.2. All six behind config flags in `hopperline/config.py` (`PipelineConfig`), each with a one-line
   rollback; every edited engine file snapshotted. GPU-FREE integration (code +
   unit tests only; the GPU regression slice runs separately). New ENGINE defaults (rollback in parentheses):

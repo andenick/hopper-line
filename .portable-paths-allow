@@ -1,0 +1,57 @@
+# Recorded exemptions (Portable Paths Standard). One entry per file; each pattern is narrow.
+
+[[allow]]
+path = "CHANGELOG.md"
+pattern = "(?i)thunderdo[m]e"
+class = "private-name"
+reason = "Evaluation campaign name central to the published evidence record; public subject in this repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+pattern = "(?i)thunderdo[m]e"
+class = "private-name"
+reason = "Evaluation campaign name central to the published evidence record; public subject in this repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "results/FROZEN_CHAMPIONS.md"
+pattern = "(?i)thunderdo[m]e"
+class = "private-name"
+reason = "Evaluation campaign name central to the published evidence record; public subject in this repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "results/HARDWARE_AND_PROVENANCE.md"
+pattern = "(?i)thunderdo[m]e"
+class = "private-name"
+reason = "Evaluation campaign name central to the published evidence record; public subject in this repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "results/THUNDERDO?E_V3_LINEAGE.md"
+pattern = "(?i)thunderdo[m]e"
+class = "private-name"
+reason = "Evaluation campaign name central to the published evidence record and this file's name; public subject in this repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+pattern = "Ander[s]on"
+class = "private-name"
+reason = "Author family name; the author identity policy allows the owner's real name in public repositories"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+pattern = "Ander[s]on"
+class = "private-name"
+reason = "Copyright holder name; the author identity policy allows the owner's real name in public repositories"
+owner = "repository-maintainer"
+review_by = 2027-06-30
