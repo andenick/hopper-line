@@ -117,12 +117,14 @@ def coerce_number(raw: Any) -> Optional[float]:
 
     Returns None rather than raising on anything it cannot confidently parse.
     """
-    if raw is None:
+    if raw is None or isinstance(raw, (bool, np.bool_)):
         return None
     if isinstance(raw, (int, float, np.integer, np.floating)):
-        # Already numeric (e.g. from a DataFrame). Guard NaN.
-        val = float(raw)
-        return None if math.isnan(val) else val
+        try:
+            val = float(raw)
+        except OverflowError:
+            return None
+        return val if math.isfinite(val) else None
 
     s = str(raw).strip()
     if s.lower() in BLANK_TOKENS:
@@ -131,6 +133,11 @@ def coerce_number(raw: Any) -> Optional[float]:
     # Normalize unicode minus and various dashes used as a literal minus sign.
     s = s.replace("−", "-")  # minus sign -> hyphen
 
+    # Currency symbols may enclose or occur inside a pair of parentheses.
+    # Never remove symbols between digits and accidentally join two values.
+    if len(_CURRENCY_RE.findall(s)) > 1:
+        return None
+    s = _CURRENCY_RE.sub("", s, count=1).strip() if _CURRENCY_RE.match(s) else s
     # Parenthesized negative: (918) or $(1,209) -> negative.
     negative = False
     if s.startswith("(") and s.endswith(")"):
@@ -138,7 +145,14 @@ def coerce_number(raw: Any) -> Optional[float]:
         s = s[1:-1].strip()
 
     # Strip currency symbols and surrounding whitespace.
-    s = _CURRENCY_RE.sub("", s).strip()
+    if _CURRENCY_RE.match(s):
+        s = s[1:].strip()
+    elif s and _CURRENCY_RE.fullmatch(s[-1]):
+        s = s[:-1].strip()
+    if negative and s.startswith(("+", "-")):
+        return None
+    if len(s) > 1 and s[0] in "+-" and _CURRENCY_RE.match(s[1:]):
+        s = s[0] + s[2:].strip()
 
     # Strip a single trailing percent sign (keep the numeric magnitude).
     had_percent = s.endswith("%")
@@ -164,7 +178,7 @@ def coerce_number(raw: Any) -> Optional[float]:
         return None
     if negative:
         val = -val
-    return None if math.isnan(val) else val
+    return val if math.isfinite(val) else None
 
 
 # ---------------------------------------------------------------------------

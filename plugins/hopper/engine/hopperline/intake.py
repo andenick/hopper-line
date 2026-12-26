@@ -17,6 +17,8 @@ literal :class:`pathlib.Path`, never a glob string passed to a shell.
 from __future__ import annotations
 
 import hashlib
+import json
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -54,7 +56,7 @@ def born_digital_scan(doc: fitz.Document) -> tuple[float, list[bool]]:
     per_page: list[bool] = []
     for pno in range(doc.page_count):
         text = doc.load_page(pno).get_text("text")
-        healthy = len(text.strip()) >= _TEXT_LAYER_MIN_CHARS
+        healthy = sum(not c.isspace() for c in text) >= _TEXT_LAYER_MIN_CHARS
         per_page.append(healthy)
     if not per_page:
         return 0.0, per_page
@@ -73,7 +75,8 @@ def intake_pdf(
     ``Processing/<doc_id>/pages/pNNNN.png`` (via ``engine.ingest``) -> record
     geometry + born-digital fraction -> build and persist a ``DocManifest``
     (``manifest.json``) -> register the row in the catalog. Idempotent on md5:
-    re-intaking the same bytes reuses the existing doc_id and page images.
+    re-intaking the same bytes reuses the doc_id and refreshes all page images.
+    Use a new processing root to change the requested DPI.
 
     Returns the populated :class:`DocManifest`.
     """
@@ -82,6 +85,8 @@ def intake_pdf(
     if not pdf_path.is_file():
         raise FileNotFoundError(f"no such PDF: {pdf_path}")
 
+    if isinstance(dpi, bool) or not isinstance(dpi, int) or dpi <= 0:
+        raise ValueError("DPI must be a positive integer")
     md5 = compute_md5(pdf_path)
     size_bytes = pdf_path.stat().st_size
     doc_id = catalog.next_doc_id(processing_root, md5)
@@ -90,28 +95,13 @@ def intake_pdf(
     pages_dir = doc_dir / "pages"
     pages_dir.mkdir(parents=True, exist_ok=True)
 
-    # Rasterize via the engine ingest path. ingest_pdf writes pNNNN.png into
-    # <out_dir>/_pages; we point out_dir at our doc_dir then relocate the page
-    # images into the contract-mandated <doc_id>/pages/ folder.
-    chunks = ingest_pdf(pdf_path, out_dir=doc_dir, dpi=dpi, chunk_size=10**9)
-    engine_pages_dir = doc_dir / "_pages"
-
-    page_images: list[str] = []
-    for chunk in chunks:
-        for page_no, src_img in chunk.pages:
-            dest = pages_dir / f"p{page_no:04d}.png"
-            if src_img.resolve() != dest.resolve():
-                # Move into the canonical location; tolerate prior runs.
-                if dest.exists():
-                    src_img.unlink(missing_ok=True)
-                else:
-                    src_img.replace(dest)
-            page_images.append(str(dest))
-    # Clean up the now-empty engine staging dir if present.
-    if engine_pages_dir.exists() and not any(engine_pages_dir.iterdir()):
-        engine_pages_dir.rmdir()
-
-    page_images.sort()
+    # A changed render scale invalidates every downstream bounding box.
+    # Keep previous results intact and require a fresh processing root.
+    manifest_path = doc_dir / "manifest.json"
+    if manifest_path.exists():
+        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if previous.get("stats", {}).get("dpi") != dpi:
+            raise ValueError("Cached DPI differs. Use a separate processing root.")
 
     # Open once for geometry + born-digital scan.
     doc = fitz.open(pdf_path)
@@ -133,6 +123,22 @@ def intake_pdf(
             )
     finally:
         doc.close()
+
+    # Validate every physical page number BEFORE publishing the manifest.
+    # Lexicographic sorting fails after p9999, so order by the integer index.
+    if not page_count:
+        raise RuntimeError("Document has no pages")
+    page_images: list[str] = []
+    with tempfile.TemporaryDirectory(dir=doc_dir) as stage:
+        chunks = ingest_pdf(pdf_path, out_dir=stage, dpi=dpi, chunk_size=10**9)
+        rendered = sorted((n, src) for chunk in chunks for n, src in chunk.pages)
+        if ([n for n, _ in rendered] != list(range(1, page_count + 1))
+                or any(not src.is_file() for _, src in rendered)):
+            raise RuntimeError("Incomplete page render. No new manifest was registered.")
+        for n, src in rendered:
+            dest = pages_dir / f"p{n:04d}.png"
+            src.replace(dest)
+            page_images.append(str(dest))
 
     manifest = DocManifest(
         doc_id=doc_id,
@@ -158,7 +164,6 @@ def intake_pdf(
     )
 
     # Persist the manifest next to the page images.
-    manifest_path = doc_dir / "manifest.json"
     manifest_path.write_text(dumps(manifest), encoding="utf-8")
 
     # Register (idempotent on md5) in the catalog.
