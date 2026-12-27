@@ -172,6 +172,81 @@ def intake_pdf(
     return manifest
 
 
+def cached_intake_pdf(
+    pdf_path: str | Path, cache_root: str | Path, *, extractor: str, dpi: int = 200,
+) -> DocManifest:
+    """Opt-in isolated intake cache. Existing intake_pdf always refreshes.
+
+    Pass a versioned extractor/configuration label. Each key owns a separate
+    processing root and catalog. Scope the key to the source path as well as
+    the PDF bytes so a renamed copy never inherits another source's metadata.
+    The digest covers page boxes and rotation. A failed or concurrent
+    fill must be inspected or retried under a fresh root, never overwritten.
+    This does not invoke or cache the downstream extractor itself.
+    """
+    if not isinstance(extractor, str) or not extractor.strip():
+        raise ValueError("A versioned extractor label is required")
+    if isinstance(dpi, bool) or not isinstance(dpi, int) or dpi <= 0:
+        raise ValueError("DPI must be a positive integer")
+
+    def digest(path: Path) -> str:
+        h = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+
+    source = Path(pdf_path).absolute()
+    fingerprint = digest(source)
+    identity = json.dumps(["intake-v2", str(source), fingerprint, dpi, fitz.VersionBind, extractor])
+    key = hashlib.sha256(identity.encode()).hexdigest()
+    root = Path(cache_root).resolve() / key
+    receipt = root / "intake.json"
+    try:
+        root.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        if not receipt.is_file():
+            raise ValueError("Incomplete intake cache. Inspect before retrying.")
+        saved = json.loads(receipt.read_text(encoding="utf-8"))
+        manifests = list((root / "Processing").glob("*/manifest.json"))
+        if len(manifests) != 1:
+            raise ValueError("Ambiguous or missing cache manifest")
+        try:
+            manifest = DocManifest(**json.loads(manifests[0].read_text(encoding="utf-8")))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Invalid intake cache manifest") from exc
+        if (manifest.source_name != source.name or manifest.md5 != compute_md5(source) or
+                not isinstance(manifest.stats, dict) or
+                manifest.stats.get("source_path") != str(source) or
+                manifest.doc_id != manifests[0].parent.name or
+                not isinstance(manifest.artifacts, dict) or
+                manifest.artifacts.get("manifest") != str(manifests[0]) or
+                type(manifest.page_count) is not int or
+                not isinstance(saved, dict) or not isinstance(saved.get("pages"), list) or
+                manifest.page_count != len(saved["pages"])):
+            raise ValueError("Invalid intake cache provenance. Original files preserved.")
+        pages = [manifests[0].parent / "pages" / f"p{i:04d}.png"
+                 for i in range(1, manifest.page_count + 1)]
+        if (saved.get("key") != key or not pages or
+                list(map(str, pages)) != manifest.page_images or
+                manifest.stats.get("dpi") != dpi or
+                saved.get("geometry") != manifest.stats.get("page_geometry") or
+                not all(p.is_file() for p in pages) or
+                saved.get("pages") != [digest(p) for p in pages]):
+            raise ValueError("Invalid intake cache. Original files preserved.")
+        return manifest
+
+    manifest = intake_pdf(source, root, dpi=dpi)
+    if fingerprint != digest(source):
+        raise ValueError("Source changed while populating cache")
+    saved = {"key": key, "geometry": manifest.stats["page_geometry"],
+             "pages": [digest(Path(name)) for name in manifest.page_images]}
+    staged = root / "intake.tmp"
+    staged.write_text(json.dumps(saved), encoding="utf-8")
+    staged.replace(receipt)
+    return manifest
+
+
 def intake_folder(
     input_dir: str | Path,
     processing_root: str | Path,
